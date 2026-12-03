@@ -132,7 +132,10 @@ businessrepo/
 # 1. Install dependencies
 npm install
 
-# 2. Start the development server (runs on port 3001)
+# 2. (Optional) Copy .env.example to .env if overriding public URLs/contacts
+cp .env.example .env
+
+# 3. Start the development server (runs on port 3001)
 npm run dev
 ```
 

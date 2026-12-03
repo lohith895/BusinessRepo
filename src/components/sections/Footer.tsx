@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { CONTACTS, getDirectWhatsAppUrl } from "@/lib/contact";
+import { CONTACTS, OFFICIAL_EMAIL, getDirectWhatsAppUrl } from "@/lib/contact";
 
 export function Footer() {
   return (
@@ -79,15 +79,12 @@ export function Footer() {
               </div>
             ))}
             <div className="flex flex-col items-start pt-1 border-t border-white/[0.07] mt-1">
-              {CONTACTS.map((c) => (
-                <a
-                  key={c.email}
-                  href={`mailto:${c.email}`}
-                  className="inline-flex items-center min-h-11 py-1.5 text-sm text-[#B0BCD0] hover:text-white transition-colors break-all [overflow-wrap:anywhere]"
-                >
-                  {c.email}
-                </a>
-              ))}
+              <a
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="inline-flex items-center min-h-11 py-1.5 text-sm text-[#B0BCD0] hover:text-white transition-colors break-all [overflow-wrap:anywhere]"
+              >
+                {OFFICIAL_EMAIL}
+              </a>
             </div>
           </div>
         </div>

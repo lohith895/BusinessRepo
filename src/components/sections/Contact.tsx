@@ -8,7 +8,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { BRAND } from "@/data/businessrepo";
-import { CONTACTS, getDirectWhatsAppUrl } from "@/lib/contact";
+import { CONTACTS, OFFICIAL_EMAIL, getDirectWhatsAppUrl } from "@/lib/contact";
 import { WhatsAppQR } from "@/components/ui/WhatsAppQR";
 import { ContactBoltWatcher } from "./ContactBoltWatcher";
 import { InquiryBuilder } from "./InquiryBuilder";
@@ -169,18 +169,15 @@ export function Contact() {
           </div>
           <div className="min-w-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5AA9FF] mb-1">
-              Official Mailboxes
+              Official Mailbox
             </div>
-            <div className="flex flex-col items-start text-xs font-semibold text-white">
-              {CONTACTS.map((person) => (
-                <a
-                  key={person.id}
-                  href={`mailto:${person.email}`}
-                  className="inline-flex items-center min-h-11 py-1.5 hover:text-[#8CBEFF] transition-colors break-all [overflow-wrap:anywhere]"
-                >
-                  {person.name}: {person.email}
-                </a>
-              ))}
+            <div className="flex flex-col items-start text-sm font-semibold text-white">
+              <a
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="inline-flex items-center min-h-11 py-1.5 hover:text-[#8CBEFF] transition-colors break-all [overflow-wrap:anywhere]"
+              >
+                {OFFICIAL_EMAIL}
+              </a>
             </div>
           </div>
         </div>

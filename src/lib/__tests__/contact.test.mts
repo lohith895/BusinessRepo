@@ -269,7 +269,7 @@ describe("BusinessRepo contact & handoff URL builders", () => {
     const msg = "Hi BusinessRepo,\r\nLine 2: POS & Billing (GST + 18%)\nLine 3: Ready?";
     const url = buildWhatsAppUrl(PRIMARY_CONTACT, msg);
 
-    assert.ok(url.startsWith("https://wa.me/919121946531?text="));
+    assert.ok(url.startsWith("https://wa.me/919121824848?text="));
     assert.ok(url.includes("%0ALine%202%3A%20POS%20%26%20Billing"), "Must preserve %0A and encode & / :");
     assert.ok(!url.includes("%0D"), "Must normalize CRLF to LF (%0A)");
     assert.equal(

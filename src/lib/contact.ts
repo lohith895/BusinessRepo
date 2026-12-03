@@ -1,4 +1,6 @@
-export const SITE_URL = "https://businessrepo.in" as const;
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://businessrepo.in"
+).replace(/\/+$/, "");
 
 /** Safe pre-encoding and final URI caps so wa.me and mailto clients never truncate */
 export const MAX_MESSAGE_CHARS = 1200;
@@ -25,37 +27,53 @@ export interface ContactPerson {
   portfolioUrl?: string;
 }
 
+export const OFFICIAL_EMAIL =
+  process.env.NEXT_PUBLIC_OFFICIAL_EMAIL?.trim() || "menacebuilds19@gmail.com";
+
+const lohithPhoneE164 = (process.env.NEXT_PUBLIC_LOHITH_PHONE_E164?.trim() ||
+  "+919121824848") as `+91${string}`;
+const lohithWhatsappDigits = (process.env.NEXT_PUBLIC_LOHITH_WHATSAPP_DIGITS
+  ?.replace(/\D/g, "") || "919121824848") as `91${string}`;
+
+const purnaPhoneE164 = (process.env.NEXT_PUBLIC_PURNA_PHONE_E164?.trim() ||
+  "+919063616502") as `+91${string}`;
+const purnaWhatsappDigits = (process.env.NEXT_PUBLIC_PURNA_WHATSAPP_DIGITS
+  ?.replace(/\D/g, "") || "919063616502") as `91${string}`;
+
 export const CONTACTS: readonly ContactPerson[] = [
   {
     id: "Lohith",
     name: "A. Lohith",
     role: "Software & AI Developer",
     specialization: "Web, Mobile Apps & Business Software",
-    phoneDisplay: "+91 91219 46531",
-    phoneE164: "+919121946531",
-    phoneHref: "tel:+919121946531",
-    whatsappDigits: "919121946531",
-    whatsappUrl: "https://wa.me/919121946531",
-    email: "lohi.valli@gmail.com",
-    portfolioUrl: "https://alohith-portfolio.vercel.app/",
+    phoneDisplay:
+      process.env.NEXT_PUBLIC_LOHITH_PHONE_DISPLAY?.trim() || "+91 91218 24848",
+    phoneE164: lohithPhoneE164,
+    phoneHref: `tel:${lohithPhoneE164}`,
+    whatsappDigits: lohithWhatsappDigits,
+    whatsappUrl: `https://wa.me/${lohithWhatsappDigits}`,
+    email: OFFICIAL_EMAIL,
+    portfolioUrl:
+      process.env.NEXT_PUBLIC_LOHITH_PORTFOLIO_URL?.trim() ||
+      "https://alohith-portfolio.vercel.app/",
   },
   {
     id: "Purna",
     name: "N. Purna",
     role: "Project & Systems Engineer",
     specialization: "IoT, Embedded Systems & Custom Projects",
-    phoneDisplay: "+91 90636 16502",
-    phoneE164: "+919063616502",
-    phoneHref: "tel:+919063616502",
-    whatsappDigits: "919063616502",
-    whatsappUrl: "https://wa.me/919063616502",
-    email: "sai.nakka05@gmail.com",
+    phoneDisplay:
+      process.env.NEXT_PUBLIC_PURNA_PHONE_DISPLAY?.trim() || "+91 90636 16502",
+    phoneE164: purnaPhoneE164,
+    phoneHref: `tel:${purnaPhoneE164}`,
+    whatsappDigits: purnaWhatsappDigits,
+    whatsappUrl: `https://wa.me/${purnaWhatsappDigits}`,
+    email: OFFICIAL_EMAIL,
   },
 ] as const;
 
 export const PRIMARY_CONTACT: ContactPerson = CONTACTS[0];
-export const OFFICIAL_EMAIL = PRIMARY_CONTACT.email;
-export const OFFICIAL_EMAILS = CONTACTS.map((c) => c.email);
+export const OFFICIAL_EMAILS = Array.from(new Set(CONTACTS.map((c) => c.email)));
 
 export interface InquiryPayload {
   track: "business" | "academic";
