@@ -30,6 +30,22 @@ export interface ProcessStage {
   detail: string;
 }
 
+export interface AcademicPackage {
+  id: string;
+  badge: string;
+  title: string;
+  priceRange: string;
+  priceSubtext: string;
+  deliveryTime?: string;
+  plagiarismBadge: string;
+  isAddon?: boolean;
+  summary: string;
+  inclusions: string[];
+  footnote: string;
+  ctaLabel: string;
+  inquiryContext: string;
+}
+
 export const BRAND = {
   name: "BusinessRepo",
   wordmark: "BUSINESSREPO",
@@ -340,5 +356,109 @@ export const PROCESS_STAGES: ProcessStage[] = [
     summary: "Deployment, staff onboarding, documentation & support.",
     detail:
       "Cloud/on-premise go-live, barcode/billing hardware setup, staff training, or complete academic documentation and 1-on-1 viva walkthroughs.",
+  },
+];
+
+/**
+ * Academic Project Pricing Tiers & IEEE Conference Publication Add-On
+ */
+export const ACADEMIC_PACKAGES: AcademicPackage[] = [
+  {
+    id: "case-1-full-project",
+    badge: "CASE 01 · END-TO-END PROJECT",
+    title: "Full Academic Project + Report & IEEE Paper",
+    priceRange: "₹10,000 – ₹12,000",
+    priceSubtext:
+      "Software base fare · IoT & ECE project pricing changes completely based on purchased hardware devices",
+    deliveryTime: "10 – 12 Days Delivery",
+    plagiarismBadge: "≤ 5% Plagiarism (College & Conference Application)",
+    summary:
+      "Complete working build, full documentation, presentation decks, live walkthroughs, and revision support in one turnkey student package.",
+    inclusions: [
+      "Complete end-to-end working project build & source code",
+      "Full Project Report + IEEE format paper included",
+      "3 presentation decks (3 PPTs) ready for reviews & final viva",
+      "2× live 1-on-1 project explanation sessions",
+      "Up to 2× code correction rounds included",
+      "Up to 2× Project Report / IEEE paper correction rounds included",
+      "AI plagiarism & content plagiarism check reports for both IEEE paper & Project Report",
+      "Up to ≤ 5% plagiarism — suitable for college submission & applying to conferences",
+    ],
+    footnote:
+      "Base fare applies to standard software scope. For IoT & ECE projects, total pricing changes completely depending on the sensors, boards, and hardware devices purchased.",
+    ctaLabel: "Enquire Case 01 Package",
+    inquiryContext:
+      "Academic Case 1: End-to-End Project + Report + IEEE + 3 PPTs (₹10,000–₹12,000)",
+  },
+  {
+    id: "case-2-docs-only",
+    badge: "CASE 02 · DOCUMENTATION ONLY",
+    title: "Project Report + IEEE Paper Only",
+    priceRange: "₹6,000 – ₹7,000",
+    priceSubtext: "Documentation-only fare (~₹7,000 standard) · No project build",
+    plagiarismBadge: "AI & Content Plagiarism Checks Included",
+    summary:
+      "Designed for students and teams who have already built their project and need university-ready documentation and an IEEE paper.",
+    inclusions: [
+      "Complete structured Project Report formatted to college guidelines",
+      "IEEE format paper drafted around your project implementation",
+      "AI plagiarism & content plagiarism check reports included for both documents",
+      "Ideal when your software or hardware prototype is already ready",
+    ],
+    footnote:
+      "Covers Project Report + IEEE paper + plagiarism checks only (project code, PPTs, and conference publication authoring not included).",
+    ctaLabel: "Enquire Case 02 Docs",
+    inquiryContext:
+      "Academic Case 2: Project Report + IEEE Paper Only (₹6,000–₹7,000)",
+  },
+  {
+    id: "conference-paper-addon",
+    badge: "ADD-ON · CONFERENCE PUBLICATION PAPER",
+    title: "Strict ≤ 1% Plagiarism Conference Paper",
+    priceRange: "₹8,000 – ₹10,000",
+    priceSubtext: "Billed separately · Covers paper writing ONLY (registration fees extra)",
+    plagiarismBadge: "≤ 1% Strict Plagiarism Guarantee",
+    isAddon: true,
+    summary:
+      "Dedicated high-depth research paper authoring for students publishing in IEEE or international conferences requiring ultra-low similarity.",
+    inclusions: [
+      "Charged separately — NOT included in Case 1 (₹10k–₹12k) or Case 2 (₹6k–₹7k)",
+      "Expanded original research content written specifically for conference publication",
+      "Strict ≤ 1% plagiarism threshold (verified AI + content plagiarism check)",
+      "Fee covers research paper authoring ONLY — conference registration fee is separate",
+    ],
+    footnote:
+      "CAUTION: Once your paper is selected by the conference, the official conference registration / publication fee must be paid separately as decided by that conference.",
+    ctaLabel: "Add ≤ 1% Conference Paper",
+    inquiryContext:
+      "Conference Publication Add-On: ≤1% Plagiarism IEEE Paper Only (₹8,000–₹10,000)",
+  },
+];
+
+export const ACADEMIC_CAUTION_NOTES: { title: string; detail: string }[] = [
+  {
+    title: "IoT & ECE Hardware Projects — Pricing Changes Completely by Devices",
+    detail:
+      "IoT and ECE project pricing varies and changes completely depending on the sensors, microcontrollers, boards, modules, and hardware devices we purchase for your build — the ₹10,000 – ₹12,000 range is the standard software base fare only.",
+  },
+  {
+    title: "Conference Publication Is Charged Separately",
+    detail:
+      "Publishing an IEEE paper in a conference is NOT included in Case 1 (₹10,000 – ₹12,000) or Case 2 (₹6,000 – ₹7,000), because conference publication demands substantially more original research writing and strict similarity control.",
+  },
+  {
+    title: "≤ 5% vs ≤ 1% Plagiarism Tiers",
+    detail:
+      "The ₹10,000 – ₹12,000 base package provides up to ≤ 5% plagiarism (suitable only for college submission and initial conference application). Strict ≤ 1% plagiarism conference paper writing is charged separately at ₹8,000 – ₹10,000 (paper only).",
+  },
+  {
+    title: "Conference Selection & Registration Fees Excluded",
+    detail:
+      "The ₹8,000 – ₹10,000 add-on covers authoring the ≤ 1% plagiarism paper ONLY. Once your paper is accepted/selected by a conference, you must pay the official conference registration/publication fee separately — that fee is decided solely by the respective conference.",
+  },
+  {
+    title: "Scope & Included Revisions",
+    detail:
+      "Case 1 (₹10,000 – ₹12,000) is the base fare for standard academic projects (10–12 days delivery, 2 project explanations, 2 code corrections & 2 report/IEEE paper corrections) and may vary depending on project size.",
   },
 ];

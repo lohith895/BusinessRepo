@@ -20,7 +20,8 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       const mode = useAppStore.getState().divisionMode;
       const hiddenByAcademic =
         mode === "academic" && (id === "solutions" || id === "industries");
-      const hiddenByBusiness = mode === "business" && id === "services";
+      const hiddenByBusiness =
+        mode === "business" && (id === "services" || id === "pricing");
 
       if (hiddenByAcademic || hiddenByBusiness) {
         e?.preventDefault();

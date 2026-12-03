@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { BusinessSolutions } from "@/components/sections/BusinessSolutions";
 import { Industries } from "@/components/sections/Industries";
 import { Services } from "@/components/sections/Services";
+import { AcademicPricing } from "@/components/sections/AcademicPricing";
 import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <BusinessSolutions />
       <Industries />
       <Services />
+      <AcademicPricing />
       <Process />
       <Contact />
       <Footer />

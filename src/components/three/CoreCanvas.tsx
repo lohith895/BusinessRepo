@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { sceneTimer } from "@/lib/sceneTimer";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { GeodesicCoreModel } from "./GeodesicCoreModel";
@@ -34,6 +35,22 @@ function disposeSceneResources(root: THREE.Object3D) {
     }
   });
 }
+
+const SceneTimerTicker: React.FC = () => {
+  useEffect(() => {
+    sceneTimer.connect(document);
+    sceneTimer.reset();
+    return () => {
+      sceneTimer.disconnect();
+    };
+  }, []);
+
+  useFrame(() => {
+    sceneTimer.update();
+  }, -10);
+
+  return null;
+};
 
 const CameraRig: React.FC = () => {
   const scrollProgress = useAppStore((s) => s.scrollProgress);
@@ -93,7 +110,7 @@ const CameraRig: React.FC = () => {
 
     const px = isDesktop ? pointerRef.current.x * 0.26 : 0;
     const py = isDesktop ? pointerRef.current.y * 0.18 : 0;
-    const alpha = state.clock.elapsedTime < 0.15 ? 1 : 0.075;
+    const alpha = sceneTimer.getElapsed() < 0.15 ? 1 : 0.075;
 
     cam.position.x = lerp(cam.position.x, camX + px, alpha);
     cam.position.y = lerp(cam.position.y, camY + py, alpha);
@@ -222,6 +239,7 @@ export const CoreCanvas: React.FC<CoreCanvasProps> = ({ onContextLost }) => {
         frameloop={frameloop}
         dpr={[1, maxDpr]}
       >
+        <SceneTimerTicker />
         <StudioLights />
         <CameraRig />
         <OrbitalSystem />

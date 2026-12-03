@@ -6,6 +6,7 @@ import { Line } from "@react-three/drei";
 import * as THREE from "three";
 import { SERVICES } from "@/data/businessrepo";
 import { useAppStore } from "@/lib/store";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 /**
  * Draws the 7 bespoke domain vector icons onto crisp 256x256 dark-glass & glowing-blue
@@ -249,7 +250,7 @@ const MedallionNode: React.FC<MedallionNodeProps> = ({ index, total }) => {
 
   useFrame((state) => {
     if (!groupRef.current || !spriteRef.current) return;
-    const t = state.clock.getElapsedTime();
+    const t = sceneTimer.getElapsed();
     const angle = baseAngle + t * 0.09;
     const r = INNER_ORBIT_R;
     const x = Math.cos(angle) * r;

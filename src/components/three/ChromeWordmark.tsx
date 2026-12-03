@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Center, Text3D } from "@react-three/drei";
 import * as THREE from "three";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 const WORD = "BUSINESSREPO";
 const ARC_RADIUS = 1.62;
@@ -44,8 +45,8 @@ const PLACEMENTS = (() => {
 export const ChromeWordmark: React.FC = () => {
   const sweepLightRef = useRef<THREE.PointLight>(null);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  useFrame(() => {
+    const t = sceneTimer.getElapsed();
     if (sweepLightRef.current) {
       const cycle = ((t % 5) / 5) * 2 - 1;
       const angle = Math.PI / 2 - cycle * (TOTAL_SPAN * 0.65);

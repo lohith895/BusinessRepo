@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useAppStore } from "@/lib/store";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 const BOLT_POINTS: [number, number][] = [
   [0.18, 1.0],
@@ -100,8 +101,9 @@ export const Bolt: React.FC = () => {
     };
   }, [boltGeo, shieldTex, glowTex]);
 
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
+  useFrame((state) => {
+    const t = sceneTimer.getElapsed();
+    const delta = sceneTimer.getDelta();
     flashBoostRef.current = Math.max(0, flashBoostRef.current - delta * 1.8);
     const pulse =
       0.45 + 0.55 * Math.exp(-((t % 2.0) * 2.6)) + flashBoostRef.current;

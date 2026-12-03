@@ -8,11 +8,12 @@ import { useAppStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const SECTIONS = [
-  { id: "solutions", label: "Business Solutions", shortLabel: "Solutions", range: [0.12, 0.36] as const },
-  { id: "industries", label: "Industries", shortLabel: "Industries", range: [0.36, 0.56] as const },
-  { id: "services", label: "Engineering R&D", shortLabel: "Engineering", range: [0.56, 0.76] as const },
-  { id: "process", label: "Process", shortLabel: "Process", range: [0.76, 0.88] as const },
-  { id: "contact", label: "Contact", shortLabel: "Contact", range: [0.88, 1.01] as const },
+  { id: "solutions", label: "Business Solutions", shortLabel: "Solutions", range: [0.1, 0.3] as const },
+  { id: "industries", label: "Industries", shortLabel: "Industries", range: [0.3, 0.48] as const },
+  { id: "services", label: "Engineering R&D", shortLabel: "R&D", range: [0.48, 0.64] as const },
+  { id: "pricing", label: "Academic Pricing", shortLabel: "Pricing", range: [0.64, 0.78] as const },
+  { id: "process", label: "Process", shortLabel: "Process", range: [0.78, 0.89] as const },
+  { id: "contact", label: "Contact", shortLabel: "Contact", range: [0.89, 1.01] as const },
 ];
 
 const MOBILE_MENU_ID = "mobile-navigation-menu";
@@ -32,7 +33,7 @@ export function Navbar() {
   const ensureSectionVisible = useCallback(
     (sectionId: string, e?: React.MouseEvent<HTMLAnchorElement>) => {
       const needsBusiness = sectionId === "solutions" || sectionId === "industries";
-      const needsAcademic = sectionId === "services";
+      const needsAcademic = sectionId === "services" || sectionId === "pricing";
       if (
         (needsBusiness && divisionMode === "academic") ||
         (needsAcademic && divisionMode === "business")
@@ -194,14 +195,14 @@ export function Navbar() {
                   href={pathname === "/" ? `#${item.id}` : `/#${item.id}`}
                   onClick={(e) => ensureSectionVisible(item.id, e)}
                   className={cn(
-                    "inline-flex items-center justify-center min-h-11 px-2.5 lg:px-3.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 whitespace-nowrap",
+                    "inline-flex items-center justify-center min-h-11 px-2 lg:px-3 rounded-full text-[11px] lg:text-xs font-medium tracking-wide transition-all duration-200 whitespace-nowrap",
                     isActive
                       ? "bg-[#1B57DF]/40 text-white border border-[#5AA9FF]/55 shadow-[0_0_14px_rgba(47,123,255,0.3)]"
                       : "text-[#B4BECE] hover:text-white border border-transparent"
                   )}
                 >
-                  <span className="lg:hidden">{item.shortLabel}</span>
-                  <span className="hidden lg:inline">{item.label}</span>
+                  <span className="xl:hidden">{item.shortLabel}</span>
+                  <span className="hidden xl:inline">{item.label}</span>
                 </a>
               );
             })}
@@ -215,7 +216,9 @@ export function Navbar() {
               className="inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-3.5 lg:px-4 text-xs font-semibold text-white bg-gradient-to-r from-[#1F63E8] to-[#164BC8] border border-[#8CBEFF]/45 shadow-[0_0_22px_rgba(47,123,255,0.48)] hover:shadow-[0_0_30px_rgba(90,169,255,0.75)] hover:scale-[1.02] transition-all cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-              <span>Start a Project</span>
+              <span>
+                Start<span className="hidden lg:inline"> a Project</span>
+              </span>
             </button>
           </div>
 

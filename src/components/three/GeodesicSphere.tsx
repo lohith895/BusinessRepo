@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { defaultGeodesic } from "@/lib/geodesic";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 const SPHERE_RADIUS = 1.05;
 const REVEAL_DURATION = 1.65;
@@ -98,8 +99,8 @@ export const GeodesicSphere: React.FC = () => {
     };
   }, []);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  useFrame(() => {
+    const t = sceneTimer.getElapsed();
     if (startTimeRef.current === null) startTimeRef.current = t;
     const elapsed = t - startTimeRef.current;
 

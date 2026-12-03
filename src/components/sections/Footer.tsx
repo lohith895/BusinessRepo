@@ -48,6 +48,9 @@ export function Footer() {
             <a href="#services" className="inline-flex items-center min-h-11 py-1.5 hover:text-white transition-colors">
               Engineering &amp; Academic R&amp;D (7)
             </a>
+            <a href="#pricing" className="inline-flex items-center min-h-11 py-1.5 hover:text-white transition-colors">
+              Academic Pricing &amp; IEEE Add-On
+            </a>
             <a href="#process" className="inline-flex items-center min-h-11 py-1.5 hover:text-white transition-colors">
               Engineering Pipeline
             </a>

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 const RING_A_RADIUS = 1.38;
 const RING_B_RADIUS = 1.44;
@@ -22,8 +23,8 @@ export const OrbitRings: React.FC = () => {
     return () => window.removeEventListener("pointermove", onPointerMove);
   }, []);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  useFrame(() => {
+    const t = sceneTimer.getElapsed();
 
     if (outerGroupRef.current) {
       outerGroupRef.current.rotation.y = THREE.MathUtils.lerp(

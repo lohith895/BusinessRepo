@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
+import { sceneTimer } from "@/lib/sceneTimer";
 
 function createSoftStarTexture(): THREE.CanvasTexture | null {
   if (typeof document === "undefined") return null;
@@ -78,8 +79,8 @@ export const OrbitalSystem: React.FC = () => {
     };
   }, [starTex, nearGeo, farGeo]);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  useFrame(() => {
+    const t = sceneTimer.getElapsed();
     if (nearRef.current) {
       nearRef.current.rotation.y = t * 0.022;
       nearRef.current.rotation.x = Math.sin(t * 0.05) * 0.08;

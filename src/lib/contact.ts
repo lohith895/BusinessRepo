@@ -78,6 +78,7 @@ export const OFFICIAL_EMAILS = Array.from(new Set(CONTACTS.map((c) => c.email)))
 export interface InquiryPayload {
   track: "business" | "academic";
   topic: string;
+  academicPackage?: string;
   name: string;
   org?: string;
   notes: string;
@@ -190,6 +191,9 @@ export function composeInquiryMessage(
     `Hi ${person.name} (BusinessRepo),`,
     `I want to enquire about a ${trackLabel}.`,
     payload.topic.trim() ? `• Service: ${payload.topic.trim()}` : "",
+    payload.track === "academic" && payload.academicPackage?.trim()
+      ? `• Package / Add-On: ${payload.academicPackage.trim()}`
+      : "",
     payload.name.trim() ? `• Name: ${payload.name.trim()}` : "",
     payload.org?.trim() ? `• ${orgLabel}: ${payload.org.trim()}` : "",
     payload.notes.trim() ? `• Requirement: ${payload.notes.trim()}` : "",

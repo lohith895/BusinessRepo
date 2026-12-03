@@ -13,7 +13,11 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-import { BUSINESS_SOLUTIONS, SERVICES } from "@/data/businessrepo";
+import {
+  BUSINESS_SOLUTIONS,
+  SERVICES,
+  ACADEMIC_PACKAGES,
+} from "@/data/businessrepo";
 import {
   CONTACTS,
   MAX_MESSAGE_CHARS,
@@ -28,6 +32,7 @@ import { cn } from "@/lib/utils";
 export function InquiryBuilder() {
   const [track, setTrack] = useState<"business" | "academic">("business");
   const [topic, setTopic] = useState("");
+  const [academicPackage, setAcademicPackage] = useState("");
   const [name, setName] = useState("");
   const [org, setOrg] = useState("");
   const [notes, setNotes] = useState("");
@@ -58,6 +63,7 @@ export function InquiryBuilder() {
   const payload = {
     track,
     topic,
+    academicPackage,
     name,
     org,
     notes,
@@ -165,6 +171,7 @@ export function InquiryBuilder() {
             onClick={() => {
               setTrack("business");
               setTopic("");
+              setAcademicPackage("");
               setErrors((prev) => ({ ...prev, topic: undefined }));
             }}
             className={cn(
@@ -316,6 +323,47 @@ export function InquiryBuilder() {
           )}
         </div>
       </div>
+
+      {track === "academic" && (
+        <div className="mb-4">
+          <label
+            htmlFor="inquiry-package"
+            className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#8CBEFF] mb-2"
+          >
+            Academic Package / Conference Add-On
+          </label>
+          <select
+            id="inquiry-package"
+            value={academicPackage}
+            onChange={(e) => setAcademicPackage(e.target.value)}
+            className={cn(
+              "w-full min-h-11 rounded-xl bg-[#050A16]/90 border border-white/12 px-4 py-3 text-base focus:outline-none focus:border-[#5AA9FF]",
+              !academicPackage ? "text-[#9AA3B2]" : "text-white"
+            )}
+          >
+            <option value="" className="bg-[#060C1A] text-[#9AA3B2]">
+              Select a package or add-on (optional)…
+            </option>
+            {ACADEMIC_PACKAGES.map((pkg) => {
+              const label = `${pkg.title} (${pkg.priceRange})`;
+              return (
+                <option key={pkg.id} value={label} className="bg-[#060C1A] text-white">
+                  {label}
+                </option>
+              );
+            })}
+            <option
+              value="Case 1 End-to-End Project (₹10,000–₹12,000) + Conference ≤1% Plagiarism Paper Add-On (₹8,000–₹10,000)"
+              className="bg-[#060C1A] text-white"
+            >
+              Case 1 Full Project (₹10k–₹12k) + Conference ≤1% Paper Add-On (₹8k–₹10k)
+            </option>
+          </select>
+          <p className="mt-1.5 text-xs text-amber-200/85 leading-relaxed">
+            Note: IoT &amp; ECE project pricing changes completely based on the hardware devices purchased. Conference ≤ 1% plagiarism paper (₹8,000–₹10,000) covers paper writing only; official conference registration fees after selection are separate.
+          </p>
+        </div>
+      )}
 
       {/* Required Field 3: Requirement Message */}
       <div className="mb-4">
