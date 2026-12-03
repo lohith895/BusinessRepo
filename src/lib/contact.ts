@@ -1,4 +1,6 @@
-export const SITE_URL = "https://businessrepo.in" as const;
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://businessrepo.in"
+).replace(/\/+$/, "");
 
 /** Safe pre-encoding and final URI caps so wa.me and mailto clients never truncate */
 export const MAX_MESSAGE_CHARS = 1200;
